@@ -20,6 +20,7 @@ import type {
 } from '../types';
 import {ICON_OPTIONS, SystemIcon} from '../lib/icons';
 import {generateId, isValidHttpUrl, sortSystems} from '../lib/storage';
+import {getSystemLogo, WAVES_BG_SRC} from '../lib/systemVisuals';
 
 type AdminTab = 'systems' | 'users';
 
@@ -342,34 +343,47 @@ export function AdminPanel({
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade-up">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E4E4E7]">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] tracking-tight">
-            لوحة المدير
-          </h1>
-          <p className="mt-1.5 text-sm text-neutral-500">
-            إدارة الأنظمة والروابط والترتيب، وتحديد الأنظمة الظاهرة لكل مستخدم.
-          </p>
-        </div>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 animate-fade-up">
+      {/* Waves Header Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-[#0D0D0D] text-white p-6 sm:p-8 shadow-[0_18px_40px_-24px_rgba(13,13,13,0.65)]">
+        <img
+          src={WAVES_BG_SRC}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover animate-wave-drift opacity-80"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/55 to-black/75"
+        />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              لوحة المدير
+            </h1>
+            <p className="mt-1.5 text-sm text-neutral-200">
+              إدارة الأنظمة والروابط والترتيب، وتحديد الأنظمة الظاهرة لكل مستخدم.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onBackToPortal}
-            className="h-10 px-4 rounded-xl border border-[#E4E4E7] bg-white hover:border-[#0D0D0D] text-sm font-semibold text-[#0D0D0D] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            معاينة البوابة
-          </button>
-          <button
-            type="button"
-            onClick={tab === 'systems' ? openCreateSystem : openCreateUser}
-            className="h-10 px-4 rounded-xl bg-[#D91E26] hover:bg-[#B91C1C] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{tab === 'systems' ? 'إضافة نظام' : 'إضافة مستخدم'}</span>
-          </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={onBackToPortal}
+              className="h-10 px-4 rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-sm font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
+            >
+              معاينة البوابة
+            </button>
+            <button
+              type="button"
+              onClick={tab === 'systems' ? openCreateSystem : openCreateUser}
+              className="btn-sheen h-10 px-4 rounded-xl bg-[#D91E26] hover:bg-[#B91C1C] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{tab === 'systems' ? 'إضافة نظام' : 'إضافة مستخدم'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -477,8 +491,17 @@ export function AdminPanel({
                       <span className="text-xs font-bold text-neutral-400 tabular-nums w-6 shrink-0 pt-2 sm:pt-0 text-center">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <div className="w-12 h-12 rounded-xl bg-[#0D0D0D] text-white flex items-center justify-center shrink-0">
-                        <SystemIcon name={system.icon} className="w-5 h-5" />
+                      <div className="w-12 h-12 rounded-xl bg-[#0D0D0D] text-white flex items-center justify-center shrink-0 overflow-hidden border border-black/10">
+                        {getSystemLogo(system) ? (
+                          <img
+                            src={getSystemLogo(system)}
+                            alt={`شعار ${system.name}`}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <SystemIcon name={system.icon} className="w-5 h-5" />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -1125,8 +1148,17 @@ export function AdminPanel({
                             onChange={() => toggleUserSystem(sys.id)}
                             className="w-4 h-4 accent-[#D91E26] rounded shrink-0"
                           />
-                          <div className="w-8 h-8 rounded-lg bg-[#0D0D0D] text-white flex items-center justify-center shrink-0">
-                            <SystemIcon name={sys.icon} className="w-4 h-4" />
+                          <div className="w-8 h-8 rounded-lg bg-[#0D0D0D] text-white flex items-center justify-center shrink-0 overflow-hidden">
+                            {getSystemLogo(sys) ? (
+                              <img
+                                src={getSystemLogo(sys)}
+                                alt={`شعار ${sys.name}`}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <SystemIcon name={sys.icon} className="w-4 h-4" />
+                            )}
                           </div>
                           <span className="text-sm font-medium text-[#0D0D0D] truncate">
                             {sys.name}

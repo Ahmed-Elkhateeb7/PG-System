@@ -28,6 +28,7 @@ export interface SystemApp {
   description: string;
   url: string;
   icon: PortalIconName;
+  logoUrl?: string;
   order: number;
   active: boolean;
 }
