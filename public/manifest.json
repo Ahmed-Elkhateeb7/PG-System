@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "PG System — بوابة أنظمة الشركة",
-  "short_name": "PG System",
+  "name": "pg system — بوابة أنظمة الشركة",
+  "short_name": "pg system",
   "description": "بوابة موحدة تجمع أنظمة الشركة في مكان واحد وتعمل أوف لاين مع البيانات المحلية.",
   "lang": "ar",
   "dir": "rtl",
@@ -10,7 +10,7 @@
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#0D0D0D",
-  "background_color": "#F6F6F7",
+  "background_color": "#FFFFFF",
   "icons": [
     {
       "src": "/pwa-192x192.png",

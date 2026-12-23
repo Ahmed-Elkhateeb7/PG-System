@@ -92,7 +92,7 @@ export default function App() {
             type="button"
             onClick={() => setActiveView('home')}
             className="whitespace-nowrap shrink-0 cursor-pointer"
-            aria-label="PG System الصفحة الرئيسية"
+            aria-label="pg system الصفحة الرئيسية"
           >
             <BrandMark size="md" />
           </button>

@@ -15,9 +15,9 @@ export function Footer() {
             <PWAInstallButton />
             <p
               dir="ltr"
-              className="text-neutral-400 tabular-nums whitespace-nowrap"
+              className="text-neutral-400 tabular-nums whitespace-nowrap lowercase"
             >
-              PG System
+              pg system
             </p>
           </div>
         </div>

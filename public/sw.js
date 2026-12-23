@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `pg-system-shell-${CACHE_VERSION}`;
 const ASSETS_CACHE = `pg-system-assets-${CACHE_VERSION}`;
 const FONTS_CACHE = `pg-system-fonts-${CACHE_VERSION}`;
@@ -14,6 +14,7 @@ const SHELL_FILES = [
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
+  '/assets/aistudio/IMG-20261222-WA0081_9e53aadf.jpg',
 ];
 
 function isFontRequest(url) {

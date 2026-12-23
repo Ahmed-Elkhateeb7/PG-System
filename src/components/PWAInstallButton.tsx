@@ -50,7 +50,7 @@ export function PWAInstallButton() {
                   id="ios-install-title"
                   className="text-base font-bold text-[#0D0D0D]"
                 >
-                  تثبيت PG System على جهازك
+                  تثبيت pg system على جهازك
                 </h3>
                 <button
                   type="button"
