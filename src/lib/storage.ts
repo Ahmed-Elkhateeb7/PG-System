@@ -26,7 +26,7 @@ export const DEFAULT_SYSTEMS: SystemApp[] = [
     id: 'production-inventory',
     name: 'كروت المنتج والإنتاج والمخازن',
     description: 'إدارة بطاقات المنتجات وأوامر الإنتاج وحركة المخازن والمواد.',
-    url: '',
+    url: 'https://pg-prodcard.vercel.app/',
     icon: 'Package',
     order: 2,
     active: true,
